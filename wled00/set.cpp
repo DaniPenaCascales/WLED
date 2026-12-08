@@ -322,7 +322,7 @@ void handleSettingsSet(AsyncWebServerRequest *request, byte subPage)
         bc.channels.t1l  = request->arg(cbt1l).toInt();
         bc.channels.trst = request->arg(cbrst).toInt();
         bc.channels.invertMask   = 0;
-        for (uint8_t ci = 0; ci < 6; ci++) {
+        for (uint8_t ci = 0; ci < WLEDpixelBus::MAX_CUSTOM_CHANNELS; ci++) {
           char cbc[7] = "CBc"; cbc[3] = '0'+ci; cbc[4] = offset+s; cbc[5] = 0;
           char cbi[7] = "CBi"; cbi[3] = '0'+ci; cbi[4] = offset+s; cbi[5] = 0;
           bc.channels.channelMap[ci] = (uint8_t)constrain(request->arg(cbc).toInt(), 0, 6);

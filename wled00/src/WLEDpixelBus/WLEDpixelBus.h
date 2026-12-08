@@ -111,7 +111,7 @@ static constexpr uint8_t NCHF_CUSTOM = 0x40; // custom channel map: _channelMap[
 // 0x80 reserved
 
 // Maximum number of color channels in custom channel map (ColorEncoder::_channelMap[]).
-static constexpr uint8_t MAX_CUSTOM_CHANNELS = 6; // note: changing this wont propagate, currently ICs with more than 6 channels are not supported
+static constexpr uint8_t MAX_CUSTOM_CHANNELS = 7; // 7 needed for 2-IC pixels like SM16703+SM16704 (RGB + 2xWW + 2xCW). Keep <= 7: 16-bit doubles wire bytes and _pixelFormat stores them in 4 bits (max 15)
 
 // Chip-specific prefix/suffix bytes, note: 256bytes max
 static constexpr uint8_t TM1814_PREFIX_LEN  = 8; // C1+C2 current-config prefix

@@ -449,7 +449,7 @@ void getSettingsJS(byte subPage, Print& settingsScript)
         printSetFormValue(settingsScript, cbt1h, cb.t1h);
         printSetFormValue(settingsScript, cbt1l, cb.t1l);
         printSetFormValue(settingsScript, cbrst,  cb.trst);
-        for (uint8_t ci = 0; ci < 6; ci++) {
+        for (uint8_t ci = 0; ci < WLEDpixelBus::MAX_CUSTOM_CHANNELS; ci++) {
           char cbc[7] = "CBc"; cbc[3] = '0'+ci; cbc[4] = offset+s; cbc[5] = 0; // channel color
           char cbi[7] = "CBi"; cbi[3] = '0'+ci; cbi[4] = offset+s; cbi[5] = 0; // invert bit
           printSetFormValue(settingsScript, cbc, cb.channelMap[ci]);

@@ -59,13 +59,13 @@
 			}
 			let nch = map.length;
 			if (d.Sf["CBch"+n]) d.Sf["CBch"+n].value = nch;
-			for (let ci = 0; ci < 6; ci++) {
+			for (let ci = 0; ci < 7; ci++) {
 				let sel = d.Sf["CBc"+ci+n];
 				if (sel) sel.value = ci < map.length ? map[ci] : 0;
 			}
 			if (d.Sf["CBb"+n]) d.Sf["CBb"+n].checked = is16b(t);
 			if (d.Sf["CBio"+n]) d.Sf["CBio"+n].checked = !!type.io;
-			for (let ci = 0; ci < 6; ci++) if (d.Sf["CBi"+ci+n]) d.Sf["CBi"+ci+n].checked = false;
+			for (let ci = 0; ci < 7; ci++) if (d.Sf["CBi"+ci+n]) d.Sf["CBi"+ci+n].checked = false;
 			// apply native timing defaults from firmware metadata
 			if (type) {
 				if (d.Sf["CBt0h"+n]) d.Sf["CBt0h"+n].value = type.t0h || 300;
@@ -443,7 +443,7 @@
 				gId("custbus"+n).style.display = isCst(n) ? "inline":"none";
 				if (isCst(n)) {
 					const nch = parseInt(d.Sf["CBch"+n]?.value)||3;
-					for (let ci=0; ci<6; ci++) {
+					for (let ci=0; ci<7; ci++) {
 						let row = gId("CBrow"+n+"_"+ci);
 						if (row) row.style.display = (ci < nch) ? "" : "none"; // show/hide custom-bus channel rows
 					}
@@ -704,7 +704,7 @@ LED Timing: <select name="SF${s}">
 <div id="custtoggle${s}" style="display:none"><br>Customize bus: <input type="checkbox" name="CBen${s}" onchange="if(this.checked) presetCustomDefaults('${s}', parseInt(d.Sf['LT${s}'].value)); UI();"></div>
 <div id="custbus${s}" style="display:none">
 <br>Custom Bus: channels: <select name="CBch${s}" onchange="UI()">
-<option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+<option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
 </select>
 <br>16-bit: <input type="checkbox" name="CBb${s}" onchange="UI()">
 <div id="CBio${s}"><br>Invert Out: <input type="checkbox" name="CBio${s}"></div>
@@ -727,6 +727,7 @@ LED Timing: <select name="SF${s}">
 <tr id="CBrow${s}_3" style="display:none"><td>Ch4</td><td><select name="CBc3${s}"><option value="0" selected>Unused</option><option value="1">R</option><option value="2">G</option><option value="3">B</option><option value="4">W</option><option value="5">WW</option><option value="6">CW</option></select></td><td><input type="checkbox" name="CBi3${s}"></td></tr>
 <tr id="CBrow${s}_4" style="display:none"><td>Ch5</td><td><select name="CBc4${s}"><option value="0" selected>Unused</option><option value="1">R</option><option value="2">G</option><option value="3">B</option><option value="4">W</option><option value="5">WW</option><option value="6">CW</option></select></td><td><input type="checkbox" name="CBi4${s}"></td></tr>
 <tr id="CBrow${s}_5" style="display:none"><td>Ch6</td><td><select name="CBc5${s}"><option value="0" selected>Unused</option><option value="1">R</option><option value="2">G</option><option value="3">B</option><option value="4">W</option><option value="5">WW</option><option value="6">CW</option></select></td><td><input type="checkbox" name="CBi5${s}"></td></tr>
+<tr id="CBrow${s}_6" style="display:none"><td>Ch7</td><td><select name="CBc6${s}"><option value="0" selected>Unused</option><option value="1">R</option><option value="2">G</option><option value="3">B</option><option value="4">W</option><option value="5">WW</option><option value="6">CW</option></select></td><td><input type="checkbox" name="CBi6${s}"></td></tr>
 </table>
 </div>
 </div>`;
@@ -745,7 +746,7 @@ LED Timing: <select name="SF${s}">
 						}
 					}
 				});
-				for (let ci = 0; ci < 6; ci++) d.Sf["CBc"+ci+s].onchange = UI;
+				for (let ci = 0; ci < 7; ci++) d.Sf["CBc"+ci+s].onchange = UI;
 				enLA(d.Sf["LAsel"+s],s); // update LED mA
 				// temporarily set to virtual (network) type to avoid "same type" exception during dropdown update
 				let sel = d.getElementsByName("LT"+s)[0];
