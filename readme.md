@@ -9,6 +9,25 @@
   <a href="https://gitpod.io/#https://github.com/wled-dev/WLED"><img src="https://img.shields.io/badge/Gitpod-ready--to--code-blue?style=flat-square&logo=gitpod"></a>
 </p>
 
+> [!NOTE]
+> **Fork branch `feit-7ch`:** this branch raises the "Customize bus" channel limit from 6 to 7 so WLED can drive
+> 7-byte pixels such as the FEIT Electric (Costco) RGB+CCT strips (controller label FETAPE20/CONT, 24 V), where each
+> pixel is an SM16703 (RGB) plus an SM16704 (4 white channels).
+>
+> Setup in *Config → LED Preferences*: an 800 kHz single-wire LED type (e.g. WS281x), tick **Customize bus**, channels **7**, map
+> **R, G, B, WW, WW, CW, CW**, data on your controller's GPIO (e.g. GPIO16). Leave **White Balance correction** off,
+> or it tints the RGB colours.
+>
+> Build example (`platformio_override.ini`):
+> ```ini
+> [platformio]
+> default_envs = esp32dev_feit
+>
+> [env:esp32dev_feit]
+> extends = env:esp32dev
+> build_flags = ${env:esp32dev.build_flags} -D WLED_RELEASE_NAME=\"ESP32_FEIT7CH\"
+> ```
+
 # Welcome to WLED! ✨
 
 A fast and feature-rich firmware for ESP32 microcontrollers to control addressable LEDs — from simple strips to large 2D matrices and HUB75 panels.
